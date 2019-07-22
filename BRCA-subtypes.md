@@ -8,8 +8,8 @@ These are:
 |Type  |ER  |HER2  |PR |
 |:----:|:--:|:---:|:--:|
 |Basal |-   |-    |-   |
-|Her2  | ?  |+    |?   |
-|Luminal|+  |-    |?   |
+|Her2  | +/-  |+    |+/-   |
+|Luminal|+  |-    |+/-   |
 
 Genes:
 
