@@ -1,10 +1,31 @@
-To correct the dataset shift between the microarray and RNA-seq data:
+Based on this paper: [Cross-platform normalization of microarray and RNA-seq data for machine learning applications](https://peerj.com/articles/1621/)
 
 
-1. Quantile Normalization (QN)
-2. Training Distribution Matching (TDM) 
-3. Nonparanormal transformation (NPN)
 
+
+⇥ To correct the dataset shift between the microarray and RNA-seq data:
+
+### 1. Quantile Normalization (QN)
+Quantile normalization makes it possible to ensure that two datasets are drawn from the
+same distribution. Given a reference distribution, a target distribution is normalized by
+replacing each of its values by the value of the variable with the same rank in the reference
+distribution.
+
+### 2. Training Distribution Matching (TDM)
+TDM establishes a relationship between the spread of the middle half of the the
+training data and the extremal values, then transforms the test data to have that same
+relationship. It determines the ratio of the spread above the third quartile to the IQR of the
+training data and then uses this to bound the maximum value in the testing data (i.e. it
+determines the number of IQRs that can be fit between the third quartile and the
+maximum value). The equivalent is done for the ratio of the spread below the first quartile
+and the IQR of the training data, but this value is not allowed below zero. Finally, each
+value is mapped into a range from the minimum of the training data to the maximum of
+the training data (in the inverse-log space) and log2 transformed
+
+### 3. Nonparanormal transformation (NPN)
+The [nonparanormal](http://jmlr.csail.mit.edu/papers/volume10/liu09a/liu09a.pdf) was designed to be used as part of an improved graphical lasso that
+first transforms variables to univariate smooth functions that estimate a Gaussian copula
+and which have been Winsorized to reduce variance.
 
 ---
 addNoise() from sdcMicro R package: https://cran.r-project.org/web/packages/sdcMicro/sdcMicro.pdf
