@@ -1,7 +1,7 @@
 To correct the dataset shift between the microarray and RNA-seq data:
 
 
-1. Quantile Normalization
+1. Quantile Normalization (QN)
 2. Training Distribution Matching (TDM) 
 3. Nonparanormal transformation (NPN)
 
