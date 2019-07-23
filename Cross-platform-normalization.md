@@ -1,6 +1,6 @@
 Based on this paper: [Cross-platform normalization of microarray and RNA-seq data for machine learning applications](https://peerj.com/articles/1621/)
 
-
+_**Note that this paper used these methods to normalize of RNA-seq data, i.e. they only trained models in microarray data then tested on RNA-seq. So what about the inverse direction?**_
 
 
 ⇥ To correct the dataset shift between the microarray and RNA-seq data:
