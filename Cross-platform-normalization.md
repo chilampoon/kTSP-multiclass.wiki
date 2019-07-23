@@ -27,6 +27,7 @@ The [nonparanormal](http://jmlr.csail.mit.edu/papers/volume10/liu09a/liu09a.pdf)
 first transforms variables to univariate smooth functions that estimate a Gaussian copula
 and which have been Winsorized to reduce variance.
 
+> It's good to remove platform differences (e.g. microarray and RNA-seq of same samples), but not quite works for more realistic inter-study differences
 ---
 addNoise() from sdcMicro R package: https://cran.r-project.org/web/packages/sdcMicro/sdcMicro.pdf
 
