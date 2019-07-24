@@ -1,6 +1,6 @@
 Based on this paper: [Cross-platform normalization of microarray and RNA-seq data for machine learning applications](https://peerj.com/articles/1621/)
 
-_**Note that this paper used these methods to normalize of RNA-seq data, i.e. they only trained models in microarray data then tested on RNA-seq. So what about the inverse direction?**_
+_**Note that this paper used these methods to normalize RNA-seq data, i.e. they only trained models in microarray data then tested on RNA-seq. So what about the reverse direction?**_
 
 
 ⇥ To correct the dataset shift between the microarray and RNA-seq data:
@@ -11,7 +11,13 @@ same distribution. Given a reference distribution, a target distribution is norm
 replacing each of its values by the value of the variable with the same rank in the reference
 distribution.
 
-### 2. Training Distribution Matching (TDM)
+
+### 2. Feature specific quantile normalization (FSQN)
+
+
+
+
+### 3. Training Distribution Matching (TDM)
 TDM establishes a relationship between the spread of the middle half of the the
 training data and the extremal values, then transforms the test data to have that same
 relationship. It determines the ratio of the spread above the third quartile to the IQR of the
@@ -22,12 +28,16 @@ and the IQR of the training data, but this value is not allowed below zero. Fina
 value is mapped into a range from the minimum of the training data to the maximum of
 the training data (in the inverse-log space) and log2 transformed
 
-### 3. Nonparanormal transformation (NPN)
+### 4. Nonparanormal transformation (NPN)
 The [nonparanormal](http://jmlr.csail.mit.edu/papers/volume10/liu09a/liu09a.pdf) was designed to be used as part of an improved graphical lasso that
 first transforms variables to univariate smooth functions that estimate a Gaussian copula
 and which have been Winsorized to reduce variance.
 
 > It's good to remove platform differences (e.g. microarray and RNA-seq of same samples), but not quite works for more realistic inter-study differences
+
+> NPN will scale the data to a standard normal distribution, I think it's better to use another method.
+
+
 ---
 addNoise() from sdcMicro R package: https://cran.r-project.org/web/packages/sdcMicro/sdcMicro.pdf
 
