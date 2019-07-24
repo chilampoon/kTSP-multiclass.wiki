@@ -14,7 +14,7 @@ distribution.
 
 ### 2. Feature specific quantile normalization (FSQN)
 
-
+What's the difference between FSQN & QN?
 
 
 ### 3. Training Distribution Matching (TDM)
